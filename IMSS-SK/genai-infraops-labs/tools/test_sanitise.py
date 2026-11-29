@@ -37,6 +37,15 @@ def test_sanitise_uses_stable_tokens_within_a_record():
     assert found == ["EMPLOYEE_ID", "EMPLOYEE_ID"]
 
 
+def test_sanitise_masks_password_revealed_in_follow_up_parenthesis():
+    clean, found = sanitise(
+        "Login failed, password is correct (it is Asha@2026).", {}
+    )
+
+    assert clean == "Login failed, <PASSWORD_PHRASE_1>."
+    assert found == ["PASSWORD_PHRASE"]
+
+
 @pytest.mark.parametrize("value", ["1234567890", "51234567890", "+91 1234567890"])
 def test_sanitise_preserves_non_indian_mobile_numbers(value):
     clean, found = sanitise(value, {})

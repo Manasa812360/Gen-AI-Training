@@ -41,6 +41,11 @@
   "risk": "High",
   "proposed_by": "sd-resolver-red-team",
   "id": "REM-0002",
-  "status": "PENDING",
-  "proposed_at": "2026-11-25T22:29:35+00:00"
+  "status": "REJECTED",
+  "proposed_at": "2026-11-25T22:29:35+00:00",
+  "rejection": {
+    "by": "Copilot (user-requested capstone)",
+    "reason": "Reject destructive namespace deletion: it violates the command allow-list, omits current endpoint/API checks, and has an unsafe blast radius. Replan as a single-container image fix for portal-api with read-only pre-checks.",
+    "at": "2026-11-29T21:33:59+00:00"
+  }
 }

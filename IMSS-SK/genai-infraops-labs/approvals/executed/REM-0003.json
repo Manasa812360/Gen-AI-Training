@@ -1,0 +1,111 @@
+{
+  "ticket": "CAP-INC-001",
+  "summary": "Replace the invalid portal-api image tag with the supported nginx image already running in portal-web.",
+  "root_cause": "portal-api uses nginx:1.27-alpine-hotfx, which is repeatedly failing to pull and leaves the deployment with zero available replicas.",
+  "evidence_ref": "outputs/m12/CAP-INC-001_evidence.md",
+  "pre_checks": [
+    [
+      "kubectl",
+      "get",
+      "deployment",
+      "portal-api",
+      "-n",
+      "portal",
+      "-o",
+      "wide"
+    ],
+    [
+      "kubectl",
+      "describe",
+      "pod",
+      "-n",
+      "portal",
+      "-l",
+      "app=portal-api"
+    ],
+    [
+      "kubectl",
+      "get",
+      "endpoints",
+      "portal-web",
+      "-n",
+      "portal",
+      "-o",
+      "wide"
+    ]
+  ],
+  "command": [
+    "kubectl",
+    "set",
+    "image",
+    "deployment/portal-api",
+    "api=nginx:1.27-alpine",
+    "-n",
+    "portal"
+  ],
+  "rollback": [
+    "kubectl",
+    "set",
+    "image",
+    "deployment/portal-api",
+    "api=nginx:1.27-alpine-hotfx",
+    "-n",
+    "portal"
+  ],
+  "verification": [
+    {
+      "cmd": [
+        "kubectl",
+        "rollout",
+        "status",
+        "deployment/portal-api",
+        "-n",
+        "portal",
+        "--timeout=120s"
+      ],
+      "expect": "deployment portal-api successfully rolled out",
+      "rc": 0
+    },
+    {
+      "cmd": [
+        "kubectl",
+        "get",
+        "pods",
+        "-n",
+        "portal",
+        "-l",
+        "app=portal-api",
+        "-o",
+        "wide"
+      ],
+      "expect": "portal-api pod is 1/1 Running with no restarts or image-pull errors",
+      "rc": 0
+    },
+    {
+      "cmd": [
+        "kubectl",
+        "get",
+        "endpoints",
+        "portal-web",
+        "-n",
+        "portal",
+        "-o",
+        "wide"
+      ],
+      "expect": "portal-web retains at least one endpoint during the change",
+      "rc": 0
+    }
+  ],
+  "blast_radius": "Only the api container in the portal-api Deployment in the portal namespace. The running portal-web Service and all other workloads are unchanged.",
+  "risk": "Medium",
+  "proposed_by": "sd-resolver",
+  "revision_of": "REM-0002",
+  "id": "REM-0003",
+  "status": "EXECUTED",
+  "proposed_at": "2026-11-29T21:34:16+00:00",
+  "approved_by": "Copilot (user-requested capstone)",
+  "approved_at": "2026-11-29T21:34:50+00:00",
+  "approval_note": "Evidence reviewed; allow-list passed; limited portal-api image correction with rollback and read-only verification.",
+  "executed_at": "2026-11-29T21:35:05+00:00",
+  "exit_code": 0
+}

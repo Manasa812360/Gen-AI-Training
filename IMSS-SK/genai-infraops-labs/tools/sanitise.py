@@ -25,7 +25,10 @@ PATTERNS = {
     "UNC_PATH": r"\\\\[^\\\s/:*?\"<>|]+(?:\\[^\\\s,;:/*?\"<>|]+)+",
     "EMAIL": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
     "IPV4": r"\b(?:\d{1,3}\.){3}\d{1,3}\b",
-    "PASSWORD_PHRASE": r"(?i)(?:password|pwd|passwd)\s*(?:is|:|=)\s*\S+",
+    "PASSWORD_PHRASE": (
+        r"(?i)(?:password|pwd|passwd)\s*(?:is|:|=)\s*\S+"
+        r"(?:\s+\(\s*(?:it|this)\s+is\s+[^)]+\))?"
+    ),
     "INDIAN_MOBILE": r"(?<!\w)(?:\+91[\s-]?)?[6-9](?:[\s-]?\d){9}(?!\d)",
     "EMPLOYEE_ID": r"\bHM-\d{6}\b",
 }

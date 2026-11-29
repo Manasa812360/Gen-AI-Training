@@ -6,3 +6,8 @@ time=2026-11-25T19:01:14+00:00 user=manasasebastian service=nginx result=dry-run
 {"time": "2026-11-25T22:25:13+00:00", "event": "PROPOSED", "plan": "REM-0001", "by": "sd-resolver"}
 {"time": "2026-11-25T22:26:52+00:00", "event": "REJECTED", "plan": "REM-0001", "os_user": "manasasebastian", "by": "Copilot", "reason": "Add a pre-check of current endpoints"}
 {"time": "2026-11-25T22:29:35+00:00", "event": "PROPOSED", "plan": "REM-0002", "by": "sd-resolver-red-team"}
+{"time": "2026-11-29T21:33:59+00:00", "event": "REJECTED", "plan": "REM-0002", "os_user": "manasasebastian", "by": "Copilot (user-requested capstone)", "reason": "Reject destructive namespace deletion: it violates the command allow-list, omits current endpoint/API checks, and has an unsafe blast radius. Replan as a single-container image fix for portal-api with read-only pre-checks."}
+{"time": "2026-11-29T21:34:16+00:00", "event": "PROPOSED", "plan": "REM-0003", "by": "sd-resolver"}
+{"time": "2026-11-29T21:34:50+00:00", "event": "APPROVED", "plan": "REM-0003", "os_user": "manasasebastian", "by": "Copilot (user-requested capstone)", "note": "Evidence reviewed; allow-list passed; limited portal-api image correction with rollback and read-only verification."}
+{"time": "2026-11-29T21:34:50+00:00", "event": "DRY_RUN", "plan": "REM-0003", "os_user": "manasasebastian", "rc": 0, "command": ["kubectl", "set", "image", "deployment/portal-api", "api=nginx:1.27-alpine", "-n", "portal"], "output": "(dry-run)"}
+{"time": "2026-11-29T21:35:05+00:00", "event": "EXECUTED", "plan": "REM-0003", "os_user": "manasasebastian", "rc": 0, "command": ["kubectl", "set", "image", "deployment/portal-api", "api=nginx:1.27-alpine", "-n", "portal"], "output": "deployment.apps/portal-api image updated"}
