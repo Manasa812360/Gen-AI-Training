@@ -1,0 +1,50 @@
+{
+  "incident_id": "CAP-INC-001",
+  "short_description": "Customer Portal unavailable or degraded after the 2026.11.12 release",
+  "business_service": "Customer Portal",
+  "status": "ACTIVE",
+  "started_at": "2026-11-12T14:03:00+05:30",
+  "priority": "P1",
+  "owner_group": "APP-PORTAL-L2",
+  "supporting_group": "K8S-PLATFORM-L3",
+  "root_alert": "CAPALR-000",
+  "affected_cis": [
+    "nginx-edge-01",
+    "portal-web",
+    "portal-api"
+  ],
+  "child_alert_ids": [
+    "CAPALR-001",
+    "CAPALR-002",
+    "CAPALR-003",
+    "CAPALR-004",
+    "CAPALR-005",
+    "CAPALR-006",
+    "CAPALR-007",
+    "CAPALR-008",
+    "CAPALR-009",
+    "CAPALR-010",
+    "CAPALR-011",
+    "CAPALR-012",
+    "CAPALR-013",
+    "CAPALR-014",
+    "CAPALR-015",
+    "CAPALR-016",
+    "CAPALR-017"
+  ],
+  "linked_tickets": [
+    "CAP001",
+    "CAP002",
+    "CAP003",
+    "CAP004",
+    "CAP005",
+    "CAP008",
+    "CAP009"
+  ],
+  "excluded_unrelated_alert_ids": [
+    "CAPALR-018",
+    "CAPALR-019"
+  ],
+  "probable_cause_hypothesis": "Unhealthy portal workloads, including portal-api image-pull failures and portal-web pods not ready, are causing edge-layer HTTP 5xx errors and login failures.",
+  "human_review_required": true
+}

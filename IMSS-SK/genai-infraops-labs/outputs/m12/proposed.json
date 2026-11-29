@@ -1,0 +1,38 @@
+[
+  {
+    "number": "CAP002",
+    "summary": "A Finance user reports that portal report pages take two minutes to load.",
+    "category": "Portal",
+    "subcategory": "Performance degradation",
+    "impact": 3,
+    "urgency": 2,
+    "priority": "P4",
+    "assignment_group": "APP-PORTAL-L2",
+    "cmdb_ci": "portal-web",
+    "duplicate_of": null,
+    "kb_match": null,
+    "first_response": "We have recorded the portal report performance issue and will investigate with the related portal symptoms. Please retain the affected report and timestamp. We will update you within 8 hours.",
+    "confidence": 0.87,
+    "reason": "A single user reports degraded report loading, with no stated work stoppage or confirmed workaround.",
+    "needs_human_review": false,
+    "status": "PROPOSED"
+  },
+  {
+    "number": "CAP007",
+    "summary": "An HR user reports that Outlook is slow but not urgent.",
+    "category": "Email",
+    "subcategory": "Outlook performance",
+    "impact": 3,
+    "urgency": 3,
+    "priority": "P4",
+    "assignment_group": "WINTEL-L2",
+    "cmdb_ci": "exch-mbx-01",
+    "duplicate_of": null,
+    "kb_match": null,
+    "first_response": "We have recorded the Outlook performance issue and will review it under the normal queue. Please note when the slowdown occurs and retain any error shown. We will update you within 8 hours.",
+    "confidence": 0.94,
+    "reason": "A single user reports a non-urgent email client performance issue with no stated work stoppage.",
+    "needs_human_review": false,
+    "status": "PROPOSED"
+  }
+]

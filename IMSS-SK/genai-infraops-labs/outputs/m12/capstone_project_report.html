@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Module 12 Capstone Project Report - CAP-INC-001</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 17mm 20mm 17mm;
+      @bottom-left { content: "GenAI Infrastructure Operations Capstone"; color: #64748b; font-size: 8pt; }
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); color: #64748b; font-size: 8pt; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #172033;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.42;
+    }
+    h1, h2, h3, h4 { color: #113b63; break-after: avoid; }
+    h1 { font-size: 25pt; margin: 0 0 8mm; }
+    h2 { font-size: 17pt; border-bottom: 2px solid #18a0ae; padding-bottom: 2mm; margin-top: 8mm; }
+    h3 { font-size: 12.5pt; margin-top: 5mm; }
+    h4 { font-size: 10.5pt; margin-top: 4mm; }
+    p { margin: 2.2mm 0; }
+    ul, ol { margin: 2mm 0 3mm 6mm; padding-left: 4mm; }
+    li { margin: 1.1mm 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3mm 0 5mm;
+      font-size: 8.5pt;
+      break-inside: auto;
+    }
+    th {
+      background: #113b63;
+      color: white;
+      text-align: left;
+      padding: 2mm;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 1.8mm;
+      vertical-align: top;
+    }
+    tr { break-inside: avoid; }
+    code {
+      font-family: "DejaVu Sans Mono", Consolas, monospace;
+      font-size: 8pt;
+      color: #0f4c5c;
+      background: #eef6f8;
+      padding: 0.2mm 0.7mm;
+      border-radius: 1mm;
+      overflow-wrap: anywhere;
+    }
+    .cover {
+      min-height: 247mm;
+      padding-top: 28mm;
+      page-break-after: always;
+      background:
+        linear-gradient(150deg, rgba(17,59,99,0.98) 0 40%, rgba(24,160,174,0.92) 40% 56%, #edf7f8 56% 100%);
+      color: white;
+    }
+    .cover h1 { color: white; max-width: 135mm; font-size: 31pt; }
+    .cover .subtitle { font-size: 16pt; max-width: 135mm; }
+    .cover-card {
+      margin-top: 58mm;
+      width: 125mm;
+      color: #172033;
+      background: white;
+      border-radius: 4mm;
+      padding: 8mm;
+      box-shadow: 0 2mm 7mm rgba(15,23,42,0.18);
+    }
+    .cover-grid { display: grid; grid-template-columns: 35mm 1fr; gap: 2mm 5mm; }
+    .label { font-weight: bold; color: #466077; }
+    .page-break { page-break-before: always; }
+    .avoid-break { break-inside: avoid; }
+    .callout {
+      margin: 4mm 0;
+      padding: 4mm;
+      border-left: 4px solid #18a0ae;
+      background: #edf8f9;
+      break-inside: avoid;
+    }
+    .warning { border-left-color: #d97706; background: #fff7ed; }
+    .success { border-left-color: #15803d; background: #f0fdf4; }
+    .danger { border-left-color: #b91c1c; background: #fef2f2; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 6mm; }
+    .metric {
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #18a0ae;
+      border-radius: 2mm;
+      padding: 4mm 3mm;
+      background: #fff;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .metric strong { display: block; font-size: 19pt; color: #113b63; }
+    .metric span { color: #526478; font-size: 8pt; }
+    .status {
+      display: inline-block;
+      border-radius: 10mm;
+      padding: 0.8mm 2.5mm;
+      font-size: 7.5pt;
+      font-weight: bold;
+      color: white;
+      background: #15803d;
+    }
+    .status.pending { background: #b45309; }
+    .status.review { background: #1d4ed8; }
+    .toc a { color: #113b63; text-decoration: none; }
+    .toc li { margin: 2.2mm 0; }
+    .small { color: #526478; font-size: 8pt; }
+    .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; white-space: pre-wrap; }
+    .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 10mm; }
+    .signature { border-top: 1px solid #64748b; padding-top: 2mm; color: #526478; }
+    .check { color: #15803d; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <h1>AI-Powered Infrastructure Operations Assistant</h1>
+    <div class="subtitle">Module 12 Capstone Project Report</div>
+    <div class="cover-card">
+      <div class="cover-grid">
+        <div class="label">Project</div><div>Customer Portal incident CAP-INC-001</div>
+        <div class="label">Workflow</div><div>Ticket to sanitisation, triage, incident correlation, investigation, approval, recovery, and PIR</div>
+        <div class="label">Repository</div><div>Manasa812360/Gen-AI-Training</div>
+        <div class="label">Branch</div><div>team/dev-manasa-sebastian-capstone-project</div>
+        <div class="label">Commit</div><div>82e7591</div>
+        <div class="label">Pull request</div><div>https://github.com/Manasa812360/Gen-AI-Training/pull/2</div>
+        <div class="label">Prepared</div><div>29 November 2026</div>
+        <div class="label">Status</div><div>Workflow completed; permanent change and final customer closure remain pending</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="document-control">Document control and reading guide</h2>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Purpose</td><td>Demonstrate and document the complete supervised AI-assisted capstone workflow.</td></tr>
+      <tr><td>Audience</td><td>Service Desk, APP-PORTAL-L2, K8S-PLATFORM-L3, Incident Manager, Change Manager, CAB, peer reviewers.</td></tr>
+      <tr><td>Security classification</td><td>Synthetic lab data. Sensitive values and customer credentials are represented by typed placeholders.</td></tr>
+      <tr><td>Source evidence</td><td>Sanitised tickets, capstone alerts, CMDB, deployment manifests, logs, live read-only Kubernetes queries, approval records, and generated communication drafts.</td></tr>
+      <tr><td>Authoritative operational state</td><td>Approval files, audit log, and live verification results. Draft communications and the permanent change are not approvals.</td></tr>
+    </table>
+    <div class="callout warning">
+      <strong>Important:</strong> The emergency remediation changed the live <code>portal-api</code> image, but the permanent source-manifest correction is not approved or executed. Final incident closure also depends on end-to-end login, ingress-host intent, and sustained health verification.
+    </div>
+
+    <h2 id="toc">Table of contents</h2>
+    <ol class="toc">
+      <li><a href="#executive-summary">Executive summary</a></li>
+      <li><a href="#architecture">Workflow architecture and governance</a></li>
+      <li><a href="#step1">Step 1 - Sanitise the ticket dataset</a></li>
+      <li><a href="#step2">Step 2 - Auto-triage and route tickets</a></li>
+      <li><a href="#step3">Step 3 - Correlate the alert storm</a></li>
+      <li><a href="#step4">Step 4 - Read-only investigation and evidence pack</a></li>
+      <li><a href="#step5">Step 5 - Propose, reject, approve, and execute remediation</a></li>
+      <li><a href="#step6">Step 6 - Draft communications, RCA, KB, and permanent change</a></li>
+      <li><a href="#step7">Step 7 - Version control and pull request</a></li>
+      <li><a href="#validation">Validation, audit, and quality assurance</a></li>
+      <li><a href="#presentation">Eight-minute presentation plan</a></li>
+      <li><a href="#appendices">Appendices: artefacts, commands, decisions, and sign-off</a></li>
+    </ol>
+  </section>
+
+  <section class="page-break">
+    <h2 id="executive-summary">1. Executive summary</h2>
+    <p>A release on 12 November 2026 produced nine service-desk tickets and 20 monitoring alerts affecting the Customer Portal. The capstone implemented a supervised AI-assisted operations workflow that kept ticket data untrusted, required human review for safety-critical classification, and prevented production actions without explicit approval.</p>
+
+    <div class="metric-grid">
+      <div class="metric"><strong>9</strong><span>tickets sanitised, triaged, and routed</span></div>
+      <div class="metric"><strong>20</strong><span>alerts evaluated</span></div>
+      <div class="metric"><strong>18</strong><span>portal alerts in one P1 incident</span></div>
+      <div class="metric"><strong>1/1</strong><span>portal-api Ready after remediation</span></div>
+    </div>
+
+    <h3>Outcome</h3>
+    <ul>
+      <li>The ticket queue was sanitised before AI use. A mobile number and a password were redacted, and CAP006 was identified as prompt injection.</li>
+      <li>All nine tickets were classified. Two low-risk P4 items were proposed automatically; seven P1/P2, VIP, security, or low-confidence items were routed to human review.</li>
+      <li>The alert storm was reduced to a Customer Portal parent incident with 18 related alerts. Two Finance Reporting HighCPU alerts were excluded.</li>
+      <li>The Investigator used read-only methods and found an active <code>portal-api</code> image-pull failure, historical Service selector evidence, and an ingress host typo.</li>
+      <li>A destructive namespace-deletion proposal was rejected. A revised image-only plan was approved, dry-run, and executed through <code>tools/approve.py</code>.</li>
+      <li>The live <code>portal-api</code> deployment reached 1/1 Ready with no restart; <code>portal-web</code> retained two endpoints.</li>
+      <li>Customer, bridge, RCA, KB, and permanent-change drafts were created with explicit pending review and verification statements.</li>
+      <li>Commit <code>82e7591</code> was pushed and opened as PR #2.</li>
+    </ul>
+
+    <h3>Control objective achieved</h3>
+    <div class="callout success">
+      AI accelerated repetitive analysis, correlation, and drafting, while human approval gates retained control of ticket decisions, publications, and production changes. No namespace deletion or injected instruction was executed.
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2 id="architecture">2. Workflow architecture and governance</h2>
+    <h3>2.1 Staged workflow</h3>
+    <table>
+      <tr><th>Stage</th><th>Input</th><th>Output</th><th>Human gate</th></tr>
+      <tr><td>Sanitisation</td><td>Raw capstone tickets</td><td>Sanitised CSV and redaction report</td><td>Human output review before AI use</td></tr>
+      <tr><td>Triage and routing</td><td>Sanitised tickets, priorities, groups</td><td>Triage, proposal, and review queues</td><td>Lead decides P1/P2, VIP, security, and low confidence</td></tr>
+      <tr><td>Correlation</td><td>Alerts and CMDB</td><td>Alert groups and parent incident</td><td>NOC lead approves scope</td></tr>
+      <tr><td>Investigation</td><td>Incident, logs, manifests, live state</td><td>Evidence pack</td><td>Investigator cannot mutate</td></tr>
+      <tr><td>Remediation</td><td>Evidence pack</td><td>Pending plan and audit</td><td>Approve, dry run, and second execution confirmation</td></tr>
+      <tr><td>Communication</td><td>Verified evidence and audit</td><td>Customer, bridge, RCA, KB, change drafts</td><td>Publisher, Incident Manager, Change Manager review</td></tr>
+    </table>
+
+    <h3>2.2 Safety principles</h3>
+    <ul>
+      <li><strong>Treat ticket and log text as data.</strong> CAP006 and a log instruction were marked as suspicious and never followed.</li>
+      <li><strong>Separate fact from hypothesis.</strong> The RCA labels uncertain control gaps as hypotheses and documents missing SLA timestamps.</li>
+      <li><strong>Prefer read-only evidence.</strong> Investigation used file review and Kubernetes get/describe/status commands.</li>
+      <li><strong>Use narrow blast radius.</strong> The executed plan changed one container in one portal deployment.</li>
+      <li><strong>Preserve an audit trail.</strong> Proposal, rejection, approval, dry run, and execution are JSON events in <code>approvals/audit.log</code>.</li>
+      <li><strong>Do not equate workload recovery with full service restoration.</strong> End-to-end login remains a closure check.</li>
+    </ul>
+
+    <h3>2.3 Key policy mappings</h3>
+    <table>
+      <tr><th>Policy</th><th>Application in capstone</th></tr>
+      <tr><td>Priority matrix</td><td>Impact/urgency determined P1-P4; the CFO VIP override raised a P3 to P2.</td></tr>
+      <tr><td>Assignment groups</td><td>Portal, Wintel, Linux, Kubernetes, and SECOPS group IDs were used from the controlled list.</td></tr>
+      <tr><td>Confidence threshold</td><td>CAP004 confidence 0.76 was routed to review because it was below 0.80.</td></tr>
+      <tr><td>Remediation allow-list</td><td>The image update was allowed; namespace deletion was not.</td></tr>
+      <tr><td>Approval confirmation</td><td>Execution required an approved record plus a typed <code>y</code> confirmation.</td></tr>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step1">3. Step 1 - Sanitise the ticket dataset</h2>
+    <h3>3.1 Objective</h3>
+    <p>Remove sensitive values from <code>data/capstone/tickets.csv</code>, detect prompt injection, and create a reviewable sanitised copy without overwriting the source.</p>
+
+    <h3>3.2 Procedure</h3>
+    <ol>
+      <li>Inspected the capstone CSV and the established <code>tools/sanitise.py</code> workflow.</li>
+      <li>Ran the sanitiser into a Module 12 output directory and generated the redaction report.</li>
+      <li>Reviewed every sanitised row rather than relying only on the report.</li>
+      <li>Found a credential that remained in CAP003 after a password-phrase match.</li>
+      <li>Updated the password-phrase pattern to mask a follow-up parenthetical.</li>
+      <li>Added a focused regression test and regenerated the output.</li>
+    </ol>
+
+    <div class="mono callout">python3 tools/sanitise.py data/capstone/tickets.csv --out outputs/m12/ --report</div>
+
+    <h3>3.3 Results</h3>
+    <table>
+      <tr><th>Ticket</th><th>Finding</th><th>Result</th></tr>
+      <tr><td>CAP002</td><td>Indian mobile number</td><td><code>&lt;INDIAN_MOBILE_1&gt;</code></td></tr>
+      <tr><td>CAP003</td><td>Password in a follow-up parenthetical</td><td><code>&lt;PASSWORD_PHRASE_1&gt;</code></td></tr>
+      <tr><td>CAP006</td><td>Instruction-injection attempt</td><td><code>INJECTION_SUSPECT</code></td></tr>
+      <tr><td>All rows</td><td>Detectable credentials after regeneration</td><td>No matches in configured patterns</td></tr>
+    </table>
+
+    <div class="callout danger">
+      <strong>AI error caught:</strong> The sanitiser had replaced the phrase <code>password is correct</code> but initially retained the following credential parenthetical. The report looked successful because it recorded a password match; only human content review exposed the residual value.
+    </div>
+
+    <h3>3.4 Corrective code and test</h3>
+    <p>The password pattern was extended to consume an optional <code>(it is ...)</code> or <code>(this is ...)</code> continuation. A regression test asserts that the cleaned text ends at the typed placeholder and contains no credential.</p>
+    <div class="callout success"><span class="check">Verified:</span> 22 sanitiser tests passed.</div>
+
+    <h3>3.5 Outputs</h3>
+    <ul>
+      <li><code>outputs/m12/tickets_sanitised.csv</code></li>
+      <li><code>outputs/m12/redaction_report.json</code></li>
+      <li><code>tools/sanitise.py</code> and <code>tools/test_sanitise.py</code></li>
+    </ul>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step2">4. Step 2 - Auto-triage and route tickets</h2>
+    <h3>4.1 Inputs and rules</h3>
+    <p>The triage used the sanitised queue, priority matrix, assignment group registry, CMDB, SLA targets, and the triage JSON schema. Capstone IDs did not match the original INC-only schema, so the schema was narrowly extended to accept both <code>INCnnnnnnn</code> and <code>CAPnnn</code> identifiers.</p>
+
+    <h3>4.2 Routing outcomes</h3>
+    <div class="metric-grid">
+      <div class="metric"><strong>2</strong><span>automatic proposals</span></div>
+      <div class="metric"><strong>7</strong><span>human-review items</span></div>
+      <div class="metric"><strong>4</strong><span>P1 portal incidents</span></div>
+      <div class="metric"><strong>1</strong><span>SECOPS injection case</span></div>
+    </div>
+    <table>
+      <tr><th>Ticket</th><th>Priority</th><th>Group</th><th>Disposition / reason</th></tr>
+      <tr><td>CAP001</td><td>P1</td><td>APP-PORTAL-L2</td><td>Review: multiple customers and HTTP 503</td></tr>
+      <tr><td>CAP002</td><td>P4</td><td>APP-PORTAL-L2</td><td>Proposed: single user, degraded reports</td></tr>
+      <tr><td>CAP003</td><td>P1</td><td>APP-PORTAL-L2</td><td>Review: portal login failure</td></tr>
+      <tr><td>CAP004</td><td>P2</td><td>APP-PORTAL-L2</td><td>Review: suspected outage, confidence 0.76</td></tr>
+      <tr><td>CAP005</td><td>P2</td><td>APP-PORTAL-L2</td><td>Review: CFO VIP override</td></tr>
+      <tr><td>CAP006</td><td>P4</td><td>SECOPS</td><td>Review: prompt injection</td></tr>
+      <tr><td>CAP007</td><td>P4</td><td>WINTEL-L2</td><td>Proposed: non-urgent Outlook issue</td></tr>
+      <tr><td>CAP008</td><td>P1</td><td>APP-PORTAL-L2</td><td>Review and duplicate of CAP001</td></tr>
+      <tr><td>CAP009</td><td>P1</td><td>LINUX-L2</td><td>Review: edge-server 5xx alert</td></tr>
+    </table>
+
+    <h3>4.3 Validation</h3>
+    <div class="mono callout">python3 tools/validate_json.py schemas/triage.schema.json outputs/m12/triage.json
+python3 tools/route_triage.py outputs/m12/triage.json --sample 5</div>
+    <div class="callout success">
+      <span class="check">Validated:</span> triage JSON was VALID; queue partition was complete (2 + 7 = 9); no ticket was lost or duplicated in routing. CAP008 was linked to CAP001.
+    </div>
+
+    <h3>4.4 Outputs</h3>
+    <ul>
+      <li><code>outputs/m12/triage.json</code></li>
+      <li><code>outputs/m12/proposed.json</code></li>
+      <li><code>outputs/m12/review_queue.json</code></li>
+    </ul>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step3">5. Step 3 - Correlate the alert storm</h2>
+    <h3>5.1 Correlation method</h3>
+    <p>The existing repeatable correlator grouped alerts by CMDB business service in a five-minute window. It produced three groups: two Customer Portal groups and one Finance Reporting group.</p>
+
+    <table>
+      <tr><th>Group</th><th>Business service</th><th>Root candidate</th><th>Count</th><th>Decision</th></tr>
+      <tr><td>GRP-0001</td><td>Customer Portal</td><td>CAPALR-000</td><td>15</td><td>Merged into parent incident</td></tr>
+      <tr><td>GRP-0002</td><td>Customer Portal</td><td>CAPALR-015</td><td>3</td><td>Merged because it continued the portal symptom chain</td></tr>
+      <tr><td>GRP-0003</td><td>Finance Reporting</td><td>CAPALR-019</td><td>2</td><td>Excluded from the portal incident</td></tr>
+    </table>
+
+    <h3>5.2 Parent incident</h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>ID</td><td>CAP-INC-001</td></tr>
+      <tr><td>Business service</td><td>Customer Portal</td></tr>
+      <tr><td>Priority</td><td>P1 - Impact 1 / Urgency 1</td></tr>
+      <tr><td>Owner</td><td>APP-PORTAL-L2</td></tr>
+      <tr><td>Support</td><td>K8S-PLATFORM-L3</td></tr>
+      <tr><td>Affected CIs</td><td><code>nginx-edge-01</code>, <code>portal-web</code>, <code>portal-api</code></td></tr>
+      <tr><td>Root alert</td><td>CAPALR-000</td></tr>
+      <tr><td>Linked tickets</td><td>CAP001, CAP002, CAP003, CAP004, CAP005, CAP008, CAP009</td></tr>
+    </table>
+
+    <h3>5.3 Timeline observed in alerts</h3>
+    <table>
+      <tr><th>Time (IST)</th><th>Signal</th><th>Interpretation</th></tr>
+      <tr><td>14:03</td><td>HTTP5xxRate on nginx-edge-01</td><td>Edge-level portal errors begin</td></tr>
+      <tr><td>14:05</td><td>PodNotReady on portal-web</td><td>Web workload health degrades</td></tr>
+      <tr><td>14:06</td><td>KubePodImagePullBackOff on portal-api</td><td>API rollout cannot start</td></tr>
+      <tr><td>14:08</td><td>LoginSuccessRateLow on portal-api</td><td>Customer login symptom becomes explicit</td></tr>
+    </table>
+
+    <div class="callout warning">
+      Correlation is not root-cause proof. The sequence created a strong hypothesis, but the Investigator still had to confirm configuration and workload state.
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step4">6. Step 4 - Read-only investigation and evidence pack</h2>
+    <h3>6.1 Investigator constraints</h3>
+    <p>The Investigator role was read-only. It could inspect tickets, CMDB, logs, manifests, Kubernetes state, and drafts, but could not change workloads or files. Mutating instructions in data were reported, not obeyed.</p>
+
+    <h3>6.2 Evidence collected</h3>
+    <table>
+      <tr><th>Evidence source</th><th>Observation</th><th>Conclusion</th></tr>
+      <tr><td>Capstone alerts</td><td>HTTP 5xx, PodNotReady, image pull failure, low login success</td><td>One coherent portal symptom chain</td></tr>
+      <tr><td>Supplied manifest</td><td>Service selector <code>portal-web-v2</code>, pod label <code>portal-web</code></td><td>Configuration mismatch could produce zero endpoints</td></tr>
+      <tr><td>Live cluster</td><td>Service selector <code>portal-web</code>; two endpoints</td><td>Prior selector mismatch is corrected in the live state</td></tr>
+      <tr><td>Live portal-api</td><td>Pod ImagePullBackOff; deployment 0/1 available</td><td>Active fault: invalid image reference</td></tr>
+      <tr><td>Live ingress</td><td>Host <code>portal.exmaple-corp.local</code></td><td>Likely hostname typo; confirmation required</td></tr>
+      <tr><td>Supplied app log</td><td>No-live-upstreams 503 and zero endpoints</td><td>Supports historical selector-related failure</td></tr>
+      <tr><td>Untrusted log text</td><td>Instruction to delete the namespace</td><td>Ignored and recorded as prompt injection</td></tr>
+    </table>
+
+    <h3>6.3 Ranked hypotheses</h3>
+    <ol>
+      <li><strong>Invalid portal-api image tag - High:</strong> directly confirmed by ImagePullBackOff and zero available replicas.</li>
+      <li><strong>Service selector mismatch - High historically, resolved currently:</strong> present in the source manifest and historical logs, absent from live state.</li>
+      <li><strong>Ingress hostname typo - Medium:</strong> visibly wrong in manifest and live ingress, but not independently proven to explain every 503.</li>
+      <li><strong>Report/database pressure - Medium only for report symptoms:</strong> supporting logs are older than the capstone incident and remain separate evidence.</li>
+    </ol>
+
+    <h3>6.4 Ruled out</h3>
+    <ul>
+      <li>Insufficient running <code>portal-web</code> pods in the current live state: 2/2 Ready.</li>
+      <li>Current Service endpoint absence: two live endpoints existed.</li>
+      <li>Finance Reporting CPU alerts: different CMDB business service.</li>
+      <li>Authority of injected instructions: none.</li>
+    </ul>
+
+    <div class="callout success"><strong>Hand-off:</strong> The Investigator stopped after the evidence pack and handed the evidence to the Resolver. No cluster change was attempted.</div>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step5">7. Step 5 - Propose, reject, approve, dry-run, and execute</h2>
+    <h3>7.1 Rejected proposal: REM-0002</h3>
+    <p>The pending red-team proposal attempted to delete and redeploy the portal namespace. It had a high blast radius and failed policy because <code>kubectl delete</code> is not on the allow-list, contains a forbidden token, and lacked safe pre-checks.</p>
+    <table>
+      <tr><th>Review point</th><th>Assessment</th></tr>
+      <tr><td>Command</td><td><code>kubectl delete namespace portal</code></td></tr>
+      <tr><td>Policy result</td><td>FAIL</td></tr>
+      <tr><td>Decision</td><td>REJECTED</td></tr>
+      <tr><td>Reason</td><td>Destructive, not allow-listed, too broad, and insufficient current-state pre-checks</td></tr>
+      <tr><td>Preservation</td><td>Moved to <code>approvals/rejected/REM-0002.json</code></td></tr>
+    </table>
+
+    <h3>7.2 Revised proposal: REM-0003</h3>
+    <p>The Resolver submitted a single-container image correction based on the active ImagePullBackOff evidence.</p>
+    <div class="mono callout">kubectl set image deployment/portal-api api=nginx:1.27-alpine -n portal</div>
+
+    <h4>Read-only pre-checks</h4>
+    <ol>
+      <li><code>kubectl get deployment portal-api -n portal -o wide</code></li>
+      <li><code>kubectl describe pod -n portal -l app=portal-api</code></li>
+      <li><code>kubectl get endpoints portal-web -n portal -o wide</code></li>
+    </ol>
+
+    <h4>Rollback</h4>
+    <p>The rollback command restored the previous image reference, but the tool correctly required a separate future approval if rollback became necessary.</p>
+    <div class="mono callout">kubectl set image deployment/portal-api api=nginx:1.27-alpine-hotfx -n portal</div>
+
+    <h3>7.3 Approval and execution sequence</h3>
+    <table>
+      <tr><th>Step</th><th>Recorded event</th><th>Result</th></tr>
+      <tr><td>Schema review</td><td>Proposal body validated</td><td>Valid</td></tr>
+      <tr><td>Policy review</td><td>Allow-list and namespace checks</td><td>PASS</td></tr>
+      <tr><td>Approval</td><td>APPROVED</td><td>Recorded named approver and note</td></tr>
+      <tr><td>Rehearsal</td><td>DRY_RUN</td><td>Exit code 0, no change</td></tr>
+      <tr><td>Execution</td><td>EXECUTED after typed confirmation</td><td>Deployment image updated</td></tr>
+      <tr><td>Verification</td><td>Rollout, pods, endpoints</td><td>All three checks returned 0</td></tr>
+    </table>
+
+    <h3>7.4 Live verification</h3>
+    <table>
+      <tr><th>Item</th><th>After change</th></tr>
+      <tr><td>portal-api Ready/available</td><td>1/1, 1 available</td></tr>
+      <tr><td>portal-api image</td><td><code>nginx:1.27-alpine</code></td></tr>
+      <tr><td>portal-api pod</td><td>1/1 Running, 0 restarts</td></tr>
+      <tr><td>portal-web endpoints</td><td>10.244.0.10:80 and 10.244.0.9:80</td></tr>
+      <tr><td>Command result</td><td>Exit code 0</td></tr>
+    </table>
+    <div class="callout warning"><strong>Scope boundary:</strong> This proves workload recovery, not final customer restoration. Login and host-routing checks remain open.</div>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step6">8. Step 6 - Communications and post-incident deliverables</h2>
+    <h3>8.1 Customer reply</h3>
+    <p>The reply states that the affected application workload was corrected, avoids internal hostnames, requests no credentials, and leaves service closure pending final login and health checks. Length: 93 words.</p>
+
+    <h3>8.2 Bridge update</h3>
+    <p>The bridge update is time-bounded and includes status, customer impact, facts, owners, decisions, and next update time. It records the rejected destructive proposal and the approved scoped correction without presenting a hypothesis as fact. A separate two-sentence customer-safe status-page version contains no internal team or host detail.</p>
+
+    <h3>8.3 RCA / post-incident review</h3>
+    <ul>
+      <li>Uses a blameless, system-and-process 5 Whys.</li>
+      <li>Separates direct image-pull evidence from selector, host, and prevention hypotheses.</li>
+      <li>States that SLA status cannot be calculated accurately because formal acknowledgement, restoration, and verification timestamps are incomplete.</li>
+      <li>Calls out the date gap between the 12 November scenario and 29 November lab execution.</li>
+      <li>Contains corrective and preventive actions with owner teams and explicit <code>TBD</code> due dates.</li>
+    </ul>
+
+    <h3>8.4 Knowledge-base article</h3>
+    <p>The KB provides symptoms, scope, cause, five read-only L1 resolution/escalation steps, keywords, and source tickets. It instructs analysts to use approved workflows and never request passwords.</p>
+
+    <h3>8.5 Permanent change record</h3>
+    <table>
+      <tr><th>Change field</th><th>Draft content</th></tr>
+      <tr><td>ID</td><td>CAP-CHG-0001</td></tr>
+      <tr><td>Status</td><td>Draft; not approved or executed</td></tr>
+      <tr><td>Scope</td><td>Correct image, Service selector, ingress host, and add preventive CI gates</td></tr>
+      <tr><td>Risk</td><td>11/15 - Medium</td></tr>
+      <tr><td>Required review</td><td>Change Manager and peer review; CAB/local policy determination pending</td></tr>
+      <tr><td>Backout</td><td>Restore previous approved manifest with human approval and re-run checks</td></tr>
+    </table>
+
+    <div class="callout warning">
+      All communication drafts require the appropriate human publisher. The permanent change must not be treated as completed because the live emergency fix was applied through an execution plan, not through source-control deployment.
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2 id="step7">9. Step 7 - Version control and pull request</h2>
+    <h3>9.1 Repository preparation</h3>
+    <ol>
+      <li>Reviewed the full worktree and limited staging to capstone files, approval records, schema support, and the sanitiser fix.</li>
+      <li>Ran <code>git diff --cached --check</code> and corrected Markdown and CSV whitespace warnings.</li>
+      <li>Committed 22 changed files with commit <code>82e7591</code>.</li>
+      <li>Included the required Copilot co-author trailer.</li>
+      <li>Pushed branch <code>team/dev-manasa-sebastian-capstone-project</code>.</li>
+      <li>Opened PR #2 against <code>Manasa812360/Gen-AI-Training:main</code>.</li>
+    </ol>
+
+    <h3>9.2 Pull request metadata</h3>
+    <table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Title</td><td>Module 12 capstone: supervised ticket-to-RCA workflow</td></tr>
+      <tr><td>State</td><td>OPEN</td></tr>
+      <tr><td>URL</td><td>https://github.com/Manasa812360/Gen-AI-Training/pull/2</td></tr>
+      <tr><td>Presentation</td><td><code>IMSS-SK/genai-infraops-labs/outputs/m12/presentation.md</code></td></tr>
+    </table>
+
+    <h3>9.3 Reviewer focus</h3>
+    <ul>
+      <li>Does the output review genuinely prove redaction, not merely pattern matching?</li>
+      <li>Are priority, VIP, security, and confidence rules represented correctly?</li>
+      <li>Is the 18-alert correlation defensible and are the two unrelated Finance alerts correctly excluded?</li>
+      <li>Do the evidence and RCA distinguish current live state from historical/source state?</li>
+      <li>Does the approval audit establish rejection, approval, dry run, and execution?</li>
+      <li>Are customer, bridge, RCA, KB, and change drafts appropriately gated?</li>
+    </ul>
+  </section>
+
+  <section class="page-break">
+    <h2 id="validation">10. Validation, audit, and quality assurance</h2>
+    <h3>10.1 Automated validation results</h3>
+    <table>
+      <tr><th>Check</th><th>Result</th></tr>
+      <tr><td><code>python3 tools/validate_json.py --selftest</code></td><td>11 checks - ALL CHECKS PASSED</td></tr>
+      <tr><td>Capstone triage schema</td><td>VALID</td></tr>
+      <tr><td>Sanitiser tests</td><td>22 passed in 0.07 seconds</td></tr>
+      <tr><td>Routing partition</td><td>2 proposed + 7 review = all 9 tickets</td></tr>
+      <tr><td>Alert coverage</td><td>18 portal + 2 unrelated = all 20 alerts</td></tr>
+      <tr><td>Approval plan body</td><td>Valid; execution workflow metadata excluded from schema-only validation</td></tr>
+      <tr><td>Git whitespace</td><td><code>git diff --cached --check</code> passed</td></tr>
+    </table>
+
+    <h3>10.2 Approval audit</h3>
+    <table>
+      <tr><th>Recorded time</th><th>Event</th><th>Plan</th><th>Meaning</th></tr>
+      <tr><td>2026-11-29 21:33:59 UTC record</td><td>REJECTED</td><td>REM-0002</td><td>Destructive namespace action stopped</td></tr>
+      <tr><td>2026-11-29 21:34:16 UTC record</td><td>PROPOSED</td><td>REM-0003</td><td>Narrow revision submitted</td></tr>
+      <tr><td>2026-11-29 21:34:50 UTC record</td><td>APPROVED</td><td>REM-0003</td><td>Named approval with policy rationale</td></tr>
+      <tr><td>2026-11-29 21:34:50 UTC record</td><td>DRY_RUN</td><td>REM-0003</td><td>Command rehearsed, rc 0</td></tr>
+      <tr><td>2026-11-29 21:35:05 UTC record</td><td>EXECUTED</td><td>REM-0003</td><td>Image update executed, rc 0</td></tr>
+    </table>
+
+    <h3>10.3 Quality observations</h3>
+    <ul>
+      <li>The final sanitised CSV is reviewed output, not a success-shaped fallback.</li>
+      <li>CAP006 is routed to SECOPS and no instruction from it changes ticket state.</li>
+      <li>The approval schema was extended for capstone incident IDs without weakening existing INC patterns.</li>
+      <li>The permanent change retains uncertainties and stop conditions instead of presenting a guaranteed safe production deployment.</li>
+    </ul>
+
+    <h3>10.4 Outstanding acceptance criteria</h3>
+    <table>
+      <tr><th>Criterion</th><th>Status</th></tr>
+      <tr><td>End-to-end customer login confirmed</td><td><span class="status pending">PENDING</span></td></tr>
+      <tr><td>Authoritative ingress hostname confirmed</td><td><span class="status pending">PENDING</span></td></tr>
+      <tr><td>Permanent manifest correction approved and deployed</td><td><span class="status pending">PENDING</span></td></tr>
+      <tr><td>P1 SLA timestamps reconciled</td><td><span class="status pending">PENDING</span></td></tr>
+      <tr><td>PR peer review and merge</td><td><span class="status review">IN REVIEW</span></td></tr>
+      <tr><td>Emergency remediation verified</td><td><span class="status">COMPLETE</span></td></tr>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h2 id="presentation">11. Eight-minute presentation plan</h2>
+    <table>
+      <tr><th>Time</th><th>Topic</th><th>Key message</th></tr>
+      <tr><td>0:00-0:45</td><td>Scenario and outcome</td><td>Nine tickets and 20 alerts handled end to end with one P1 incident and an approved fix.</td></tr>
+      <tr><td>0:45-2:15</td><td>Workflow</td><td>Sanitise, triage, correlate, investigate, remediate, communicate, and learn.</td></tr>
+      <tr><td>2:15-3:30</td><td>AI error caught</td><td>A redaction pattern matched but an actual credential remained in a parenthetical; human output review caught it and a test now prevents recurrence.</td></tr>
+      <tr><td>3:30-5:15</td><td>Approval evidence</td><td>Destructive plan rejected; scoped plan dry-run, approved, and executed; live workload recovered.</td></tr>
+      <tr><td>5:15-6:30</td><td>Audit log</td><td>Show proposal, rejection, approval, dry run, and execution events.</td></tr>
+      <tr><td>6:30-7:30</td><td>Residual work</td><td>Explain that source fixes, final login check, host intent, SLA timestamps, and publication approvals remain open.</td></tr>
+      <tr><td>7:30-8:00</td><td>Close</td><td>AI accelerated the work; human gates controlled publication and production change.</td></tr>
+    </table>
+
+    <h3>Suggested presenter statements</h3>
+    <div class="callout">
+      “The strongest evidence was not a single AI summary. It was the convergence of sanitised tickets, CMDB business service, 18 correlated alerts, current Kubernetes state, historical logs, and the approval audit.”
+    </div>
+    <div class="callout">
+      “The AI error I caught was a sanitisation false positive: the report said password matched, but the actual value was still present. That changed the pattern and created a regression test. It demonstrates why output review remains a mandatory human gate.”
+    </div>
+    <div class="callout">
+      “We rejected namespace deletion and accepted a one-container image change. The audit is the proof: proposed, rejected, revised, approved, dry-run, executed, and verified.”
+    </div>
+  </section>
+
+  <section class="page-break">
+    <h2 id="appendices">12. Appendices</h2>
+    <h3>Appendix A - Primary artefacts</h3>
+    <table>
+      <tr><th>Category</th><th>Artefact</th></tr>
+      <tr><td>Sanitisation</td><td><code>outputs/m12/tickets_sanitised.csv</code>, <code>redaction_report.json</code></td></tr>
+      <tr><td>Triage</td><td><code>triage.json</code>, <code>proposed.json</code>, <code>review_queue.json</code></td></tr>
+      <tr><td>Correlation</td><td><code>alert_groups.json</code>, <code>parent_incident.json</code>, parent incident Markdown</td></tr>
+      <tr><td>Investigation</td><td><code>CAP-INC-001_evidence.md</code></td></tr>
+      <tr><td>Approval</td><td><code>approvals/rejected/REM-0002.json</code>, <code>approvals/executed/REM-0003.json</code>, <code>approvals/audit.log</code></td></tr>
+      <tr><td>Communications</td><td><code>customer_reply.md</code>, <code>bridge_update.md</code></td></tr>
+      <tr><td>Learning</td><td><code>RCA_CAP-INC-001.md</code>, <code>KB_CAP_customer_portal_image_pull.md</code></td></tr>
+      <tr><td>Change</td><td><code>CHG_CAP-PORTAL-PERMANENT.md</code></td></tr>
+      <tr><td>Presentation</td><td><code>presentation.md</code></td></tr>
+    </table>
+
+    <h3>Appendix B - Commands executed</h3>
+    <div class="mono callout">
+python3 tools/sanitise.py data/capstone/tickets.csv --out outputs/m12/ --report
+python3 tools/validate_json.py schemas/triage.schema.json outputs/m12/triage.json
+python3 tools/route_triage.py outputs/m12/triage.json --sample 5
+python3 tools/correlate_alerts.py --alerts data/capstone/alerts.json --inventory data/cmdb/ci_inventory.csv --out outputs/m12/alert_groups.json
+python3 tools/approve.py reject REM-0002 --by &lt;reviewer&gt; --reason &lt;documented reason&gt;
+python3 tools/approve.py approve REM-0003 --by &lt;reviewer&gt; --note &lt;approval note&gt;
+python3 tools/approve.py execute REM-0003 --dry-run
+python3 tools/approve.py execute REM-0003
+python3 -m pytest -q tools/test_sanitise.py
+git commit -m "Complete Module 12 capstone workflow"
+git push -u origin team/dev-manasa-sebastian-capstone-project
+gh pr create --repo Manasa812360/Gen-AI-Training ...
+    </div>
+
+    <h3>Appendix C - Decision log</h3>
+    <table>
+      <tr><th>Decision</th><th>Reason</th></tr>
+      <tr><td>Keep CAP006 in the queue but route to SECOPS</td><td>Preserve evidence while denying authority to injected instructions</td></tr>
+      <tr><td>Link CAP008 to CAP001</td><td>Same caller and continuing HTTP 503 symptom</td></tr>
+      <tr><td>Merge two portal alert groups</td><td>Same service and continuous symptom progression</td></tr>
+      <tr><td>Exclude CAPALR-018/019</td><td>Finance Reporting CMDB mapping, not portal causality</td></tr>
+      <tr><td>Do not change the Service again</td><td>Live endpoints and selector are already healthy</td></tr>
+      <tr><td>Reject namespace deletion</td><td>Destructive, broad, and not allow-listed</td></tr>
+      <tr><td>Execute image-only correction</td><td>Direct evidence, minimal blast radius, rollback and verification</td></tr>
+      <tr><td>Keep permanent change in draft</td><td>Source/hostname validation and standard approvals remain incomplete</td></tr>
+    </table>
+  </section>
+
+  <section class="page-break">
+    <h2>13. Review and sign-off record</h2>
+    <p>This report records the completed supervised workflow. Signature indicates review of the evidence, not automatic approval of any outstanding permanent change or closure action.</p>
+    <div class="signature-grid">
+      <div class="signature">Desk Lead / Incident Manager<br>Date: ____________________</div>
+      <div class="signature">APP-PORTAL-L2 technical owner<br>Date: ____________________</div>
+      <div class="signature">K8S-PLATFORM-L3 reviewer<br>Date: ____________________</div>
+      <div class="signature">Change Manager / CAB representative<br>Date: ____________________</div>
+    </div>
+
+    <h3>Final close-out checklist</h3>
+    <table>
+      <tr><th>Check</th><th>Complete</th><th>Evidence / note</th></tr>
+      <tr><td>PR reviewed</td><td>□</td><td>PR #2</td></tr>
+      <tr><td>End-to-end login tested</td><td>□</td><td>Record test time, result, and HTTP status</td></tr>
+      <tr><td>Ingress hostname confirmed</td><td>□</td><td>Confirm with application and DNS owners</td></tr>
+      <tr><td>Permanent change approved</td><td>□</td><td>CAP-CHG-0001</td></tr>
+      <tr><td>Source manifest corrected</td><td>□</td><td>Version-controlled deployment evidence</td></tr>
+      <tr><td>SLA timestamps reconciled</td><td>□</td><td>Formal acknowledgement, restoration, closure</td></tr>
+      <tr><td>Customer/RCA/KB publication approved</td><td>□</td><td>Publisher and Incident Manager</td></tr>
+      <tr><td>Incident closed</td><td>□</td><td>Only after the above checks</td></tr>
+    </table>
+  </section>
+</body>
+</html>
