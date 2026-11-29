@@ -29,8 +29,9 @@
 
 ## 2:15-3:30 - One AI error caught
 
-**Error:** The sanitiser masked `password is correct` but left the actual secret
-in the follow-up parenthetical: `(it is Asha@2026)`.
+**Error:** The sanitiser masked `password is correct` but left the actual
+credential in a follow-up parenthetical. It is represented here only as
+`(it is <REDACTED_PASSWORD>)`.
 
 **How it was caught:** Human review of `CAP003` checked the sanitised output, not
 just the redaction report. The report showed a password pattern as masked, but
